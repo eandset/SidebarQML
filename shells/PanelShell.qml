@@ -2,32 +2,28 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Hyprland
-import "."
+import qs
 
 Scope {
     id: root
 
-    // --- ПУБЛИЧНЫЕ СВОЙСТВА ---
     property string edge: "right"
+
     property int panelThickness: 260
     property int startMargin: 0
     property int endMargin: 0
     
-    // НОВОЕ: Задержка перед открытием в миллисекундах
-    // 0 = мгновенно, 300-500 = комфортная задержка от случайных касаний
     property int activationDelay: 300 
 
-    // ИЗМЕНЕНО: Теперь используем Item вместо Grid
-    default property alias content: contentContainer.children
-    property int itemWidth: isVertical ? (panelThickness - 30) : 150
-
-    // --- ВНУТРЕННЯЯ ЛОГИКА ---
     property bool isVertical: edge === "left" || edge === "right"
+    property int itemWidth: isVertical ? (panelThickness - 30) : 150
     
     property int hiddenOffset: {
         if (edge === "right" || edge === "bottom") return panelThickness
         return -panelThickness
     }
+
+    default property alias content: contentContainer.children
 
     PanelWindow {
         id: triggerWin
@@ -62,7 +58,6 @@ Scope {
             anchors.topMargin:    root.edge === "bottom" ? triggerWin.currentOffset : 0
             anchors.bottomMargin: root.edge === "top"    ? triggerWin.currentOffset : 0
 
-            // НОВОЕ: Таймер задержки открытия
             Timer {
                 id: openTimer
                 interval: root.activationDelay
@@ -70,20 +65,15 @@ Scope {
                 onTriggered: popup.openMenu()
             }
 
-            // ИЗМЕНЕНО: Логика входа
             onEntered: {
-                // Если задержка 0 или панель уже открыта (мышь вернулась с панели на триггер)
                 if (root.activationDelay === 0 || popup.visible) {
                     popup.openMenu()
                 } else {
-                    // Иначе запускаем таймер ожидания
                     openTimer.restart()
                 }
             }
 
-            // ИЗМЕНЕНО: Логика выхода
             onExited: {
-                // Если мы ушли с триггера, сразу глушим таймер открытия
                 openTimer.stop()
                 popup.closeMenu()
             }
@@ -92,8 +82,6 @@ Scope {
                 anchors.fill: parent
                 color: Theme.backgroundPrimary
                 
-                // Визуальная подсказка: если таймер идет, можно чуть подсветить триггер
-                // (опционально, сейчас просто меняем прозрачность или цвет)
                 opacity: openTimer.running ? 0.8 : 1.0
 
                 anchors.leftMargin:   root.edge === "right"  ? -triggerWin.currentOffset : 0
@@ -129,8 +117,6 @@ Scope {
         }
 
         function closeMenu() {
-            // Если таймер открытия еще тикает (мы случайно задели и сразу убрали),
-            // то меню даже не начнет закрываться, оно просто не откроется.
             slideValue = root.hiddenOffset
             closeTimer.start() 
         }
@@ -189,8 +175,6 @@ Scope {
                     id: contentContainer
                     anchors.fill: parent
                     anchors.margins: 15
-                    
-                    // Теперь дочерние элементы могут использовать anchors и свободное позиционирование
                 }
             }
         }

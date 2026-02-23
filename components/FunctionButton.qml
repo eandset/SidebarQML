@@ -2,8 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Qt5Compat.GraphicalEffects
-
-import "."
+import qs
 
 Rectangle {
     id: root
@@ -64,7 +63,6 @@ Rectangle {
         }
     }
 
-    // Текст кнопки (приоритет: text -> textIcon -> "?")
     Text {
         id: buttonText
         anchors.centerIn: parent

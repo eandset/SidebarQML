@@ -3,16 +3,16 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 
-import "."
+import qs
 
-    ShellRoot {
-        id: root
+ShellRoot {
+    id: root
 
-        property int marginsValue: 5
-        property int itemSpacing: 15
-        property int innerPadding: 15
+    property int marginsValue: 5
+    property int itemSpacing: 15
+    property int innerPadding: 15
 
-        PanelShell {
+    PanelShell {
         id: rightPanel 
         edge: "right"
         panelThickness: 350

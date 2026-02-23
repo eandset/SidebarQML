@@ -1,8 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
-
-import "."
+import qs
 
 Item {
     id: root
@@ -42,7 +41,6 @@ Item {
 
         height: 5
         
-        // Плавное появление/исчезновение
         opacity: text !== "" ? 1.0 : 0.0
         Behavior on opacity {
             NumberAnimation { duration: 200; easing.type: Easing.InOutQuad }

@@ -5,8 +5,7 @@ import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Hyprland
 import QtMultimedia
-
-// import "../.."
+import qs
 
 Rectangle {
     id: root
@@ -65,7 +64,6 @@ Rectangle {
                         width: parent.width
                         height: parent.height - btnPet.height - rightColumn.spacing
                         
-                        // Тень (Native QML имитация)
                         Rectangle {
                             z: -1
                             anchors.fill: parent
@@ -106,7 +104,6 @@ Rectangle {
                             NumberAnimation { duration: 150; easing.type: Easing.OutBack }
                         }
 
-                        // Анимация масштаба при наведении
                         scale: petMouse.containsMouse ? 1.02 : 1.0
                         Behavior on scale {
                             NumberAnimation { duration: 150; easing.type: Easing.OutBack }
@@ -131,7 +128,6 @@ Rectangle {
                                 ColorAnimation { duration: 200; easing.type: Easing.OutCubic }
                             }
 
-                            // Анимация масштаба текста
                             scale: petMouse.containsMouse ? 1.05 : 1.0
                             Behavior on scale {
                                 NumberAnimation { duration: 150; easing.type: Easing.OutBack }
@@ -226,7 +222,7 @@ Rectangle {
                 FunctionButton {
                     name: "Settings QS"
                     textIcon: ""
-                    action: "code ~/.config/quickshell"
+                    action: "$EDITOR ~/.config/quickshell"
 
                     tooltip: buttonSection.children[1]
 
@@ -245,7 +241,7 @@ Rectangle {
                 FunctionButton {
                     name: "Style QS"
                     textIcon: ""
-                    action: `code ~/.config/quickshell/Theme.qml`
+                    action: `$EDITOR ~/.config/quickshell/config/Theme.qml`
 
                     tooltip: buttonSection.children[1]
 

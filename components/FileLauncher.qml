@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Qt.labs.folderlistmodel
 import Qt.labs.platform as Platform
-import "."
+import qs
 
 Item {
     id: shell
@@ -84,7 +84,6 @@ Item {
                         return "zsh " + path
                     }
                     
-                    // Переопределяем цвета для этого списка
                     colorNormal: "transparent"
                     colorSelected: Theme.selection
                 }

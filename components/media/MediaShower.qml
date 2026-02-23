@@ -1,6 +1,7 @@
 import QtQuick
 import QtMultimedia
 import Qt5Compat.GraphicalEffects
+import qs
 
 Item {
     id: root
@@ -23,7 +24,6 @@ Item {
         return imageExts.includes(ext)
     }
 
-    // Видео элемент (виден только если не изображение)
     Video {
         id: videoPlayer
         anchors.fill: parent
@@ -52,8 +52,6 @@ Item {
         }
     }
 
-// Если используете QtGraphicalEffects, раскомментируйте DropShadow ниже
-
 Image {
     id: imageLoader
     anchors.fill: parent
@@ -63,25 +61,22 @@ Image {
     visible: root.isImage && source !== ""
     mipmap: true
 
-    // Логика определения текста ошибки
     property string errorMessage: ""
 
     onStatusChanged: {
         if (source.toString().endsWith("/")) {
-            errorMessage = "Нет изображения"; // "No image"
+            errorMessage = "Нет изображения";
         } else if (status === Image.Error) {
-            errorMessage = "Ошибка загрузки"; // "Load error"
+            errorMessage = "Ошибка загрузки";
         } else {
             errorMessage = "";
         }
     }
 
-    // КОНТЕЙНЕР ОШИБКИ
     Item {
         anchors.fill: parent
         visible: imageLoader.errorMessage !== ""
 
-        // Карточка ошибки
         Rectangle {
             id: errorCard
             width: Math.min(parent.width - 20, 180)
@@ -93,7 +88,6 @@ Image {
             border.color: Theme.backgroundTertiary
             border.width: 1
 
-            // Тень (Native QML имитация)
             Rectangle {
                 z: -1
                 anchors.fill: parent
@@ -129,7 +123,6 @@ Image {
                     width: parent.width
                 }
 
-                // Маленькая подсказка (опционально)
                 Text {
                     visible: imageLoader.status === Image.Error
                     anchors.horizontalCenter: parent.horizontalCenter

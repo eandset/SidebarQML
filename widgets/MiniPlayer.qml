@@ -3,8 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Qt5Compat.GraphicalEffects
-
-import "."
+import qs
 
 Rectangle {
     id: root
@@ -30,7 +29,6 @@ Rectangle {
             onRead: (data) => {
                 var parts = data.trim().split("|#|")
                 
-                // playerctl может вернуть меньше полей, если чего-то нет, проверяем длину
                 if (parts.length >= 1) {
                     root.isPlaying = (parts[0] === "Playing")
 
