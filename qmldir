@@ -1,0 +1,13 @@
+singleton Theme Theme.qml
+singleton Settings Settings.qml
+
+PanelShell PanelShell.qml
+FileLauncher FileLauncher.qml
+
+MenuWidget MenuWidget.qml
+ButtonSection ButtonSection.qml
+FunctionButton FunctionButton.qml
+
+MediaShower MediaShower.qml
+Cava Cava.qml
+MiniPlayer MiniPlayer.qml
